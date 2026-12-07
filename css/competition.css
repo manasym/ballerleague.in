@@ -1371,3 +1371,38 @@
   color: var(--text-white);
   font-weight: 700;
 }
+
+/* ---------- Challengers Cup ---------- */
+.challengers-dek {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.challengers-cup .matches-grid {
+  margin-bottom: 0.5rem;
+}
+
+.challengers-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.challengers-scorers {
+  margin-top: 2rem;
+}
+
+.challengers-scorers .top-scorers-table {
+  min-width: 0;
+}
+
+.challengers-scorers .standings-table th,
+.challengers-scorers .standings-table td {
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
