@@ -134,6 +134,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
+    <!-- Goal log -->
+    <section class="pf-section" aria-labelledby="pf-goals-title" id="pfGoalSection" hidden>
+      <div class="container">
+        <div class="pf-head">
+          <h2 class="pf-head-title" id="pf-goals-title">GOAL LOG</h2>
+        </div>
+        <ol class="pf-goal-log" id="pfGoalLog"></ol>
+        <p class="pf-empty">Goals from match scorer records. Own goals are excluded.</p>
+      </div>
+    </section>
+
     <!-- Honours -->
     <section class="pf-section" aria-labelledby="pf-honours-title">
       <div class="container">
@@ -168,12 +179,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
+  <script src="js/matches-data.js"></script>
   <script>
     /* --------------------------------------------------------------
        Player data, populate with real Season 2 squad details.
        Each player is looked up by its `id` from the URL (?player=<id>).
        shortcut: appearances use team matches played so far, switch to
        per-player lineup counts when those are supplied.
+       Goal totals and the goal log are derived from js/matches-data.js.
        -------------------------------------------------------------- */
     const playerData = {
       /* --------------------------------------------------------------
@@ -378,6 +391,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     };
 
+    const playersByTeam = Object.values(playerData).reduce((index, player) => {
+      (index[player.team] = index[player.team] || []).push(player);
+      return index;
+    }, {});
+
+    const scorerAliases = {
+      "arjun m": "arjun",
+      "chetan": "chethan",
+      "danny": "daniel"
+    };
+
+    function findPlayerByScorer(team, scorerName) {
+      const squad = playersByTeam[team] || [];
+      const direct = squad.find((player) => player.name.toLowerCase() === scorerName.toLowerCase());
+      if (direct) return direct;
+      const alias = scorerAliases[scorerName.toLowerCase()];
+      return alias
+        ? squad.find((player) => player.name.toLowerCase() === alias)
+        : null;
+    }
+
+    function buildGoalLog(player) {
+      if (typeof getBallerMatches !== "function") return null;
+      const log = [];
+      getBallerMatches({}).forEach((match) => {
+        if (!match.scorers || !match.score) return;
+        ["home", "away"].forEach((side) => {
+          if (match[side].name !== player.team) return;
+          const other = side === "home" ? "away" : "home";
+          (match.scorers[side] || []).forEach((entry) => {
+            if (/^own goal/i.test(entry)) return;
+            const goals = Number((entry.match(/(\d+)\s*$/) || [])[1] || 1);
+            const scorer = findPlayerByScorer(player.team, entry.replace(/\s+\d+\s*$/, "").trim());
+            if (scorer !== player) return;
+            log.push({
+              date: match.date,
+              round: match.matchday,
+              opponent: match[other].name,
+              teamScore: match.score[side],
+              oppScore: match.score[other],
+              goals: goals
+            });
+          });
+        });
+      });
+      return log;
+    }
+
+    function renderGoalLog(log) {
+      const section = document.getElementById("pfGoalSection");
+      const list = document.getElementById("pfGoalLog");
+      if (!log || !log.length) {
+        section.hidden = true;
+        return;
+      }
+      list.innerHTML = log.map((item) => {
+        const result = item.teamScore > item.oppScore ? "W" : item.teamScore < item.oppScore ? "L" : "D";
+        return '<li class="pf-goal-row">' +
+          '<span class="pf-goal-when">' + item.date + " &middot; " + item.round + '</span>' +
+          '<span class="pf-goal-match">vs <strong>' + item.opponent + '</strong> <span class="pf-goal-result">' + result + " " + item.teamScore + "\u2013" + item.oppScore + '</span></span>' +
+          '<span class="pf-goal-count">' + item.goals + (item.goals === 1 ? " goal" : " goals") + '</span>' +
+          '</li>';
+      }).join("");
+      section.hidden = false;
+    }
+
     function buildBio(player) {
       const lines = [
         player.name + " is part of the " + player.team + " squad for The Baller League Season 2."
@@ -412,6 +491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         document.getElementById("pfStatMotm").textContent = "—";
         document.getElementById("pfHonours").textContent = "No honours recorded yet.";
         document.getElementById("pfMotmBadge").hidden = true;
+        document.getElementById("pfGoalSection").hidden = true;
         return;
       }
 
@@ -424,10 +504,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       document.getElementById("pfFactShirt").textContent = player.shirt !== undefined ? player.shirt : "00";
       document.getElementById("pfFactTeam").textContent = player.team;
       document.getElementById("pfFactPosition").textContent = player.position || "—";
+      const goalLog = buildGoalLog(player);
+      const totalGoals = goalLog
+        ? goalLog.reduce((sum, item) => sum + item.goals, 0)
+        : (player.stats && player.stats.goals !== undefined ? player.stats.goals : "—");
       document.getElementById("pfStatApps").textContent = player.stats && player.stats.apps !== undefined ? player.stats.apps : "—";
-      document.getElementById("pfStatGoals").textContent = player.stats && player.stats.goals !== undefined ? player.stats.goals : "—";
+      document.getElementById("pfStatGoals").textContent = totalGoals;
       document.getElementById("pfStatMotm").textContent = player.stats && player.stats.motm !== undefined ? player.stats.motm : "—";
       document.getElementById("pfMotmBadge").hidden = !(player.stats && player.stats.motm > 0);
+      renderGoalLog(goalLog);
       document.getElementById("pfHonours").textContent = player.honours && player.honours.length
         ? player.honours.join(" · ")
         : "No honours recorded yet.";

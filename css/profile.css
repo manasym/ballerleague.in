@@ -366,6 +366,57 @@ body.pf-page .btn-outline:hover {
   color: #8a8a8a;
 }
 
+/* ---------- Goal log ---------- */
+.pf-goal-log {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-goal-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding: 0.8rem 0.95rem;
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+}
+
+.pf-goal-when {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+}
+
+.pf-goal-match {
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+
+.pf-goal-match strong {
+  font-weight: 700;
+}
+
+.pf-goal-result {
+  color: #bdbdbd;
+}
+
+.pf-goal-count {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--neon-yellow);
+  white-space: nowrap;
+}
+
 /* ---------- Notes / empty states ---------- */
 .pf-empty {
   margin: 0.9rem 0 0;
