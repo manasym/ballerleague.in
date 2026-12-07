@@ -412,7 +412,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- 6. Partners and sponsors -->
+    <!-- 6. Top goalkeepers (clean sheets exclude walkovers and Velocity fixtures) -->
+    <section class="featured-players keeper-players" aria-labelledby="topKeepersTitle">
+      <div class="featured-players-header">
+        <h2 class="featured-players-title" id="topKeepersTitle">TOP GOALKEEPERS</h2>
+        <a href="players.html" class="featured-players-view-all">VIEW ALL PLAYERS ↗</a>
+      </div>
+      <div class="featured-players-carousel">
+        <button class="carousel-btn carousel-btn--prev" aria-label="Previous goalkeeper">‹</button>
+        <div class="featured-players-track keeper-players-track">
+          <a href="profile.html?player=ftfc-yahya" class="player-card" aria-label="Yahya, First Touch FC, 3 clean sheets">
+            <div class="card-bg card-bg--normal"></div>
+            <div class="card-bg card-bg--hover"></div>
+            <div class="card-portrait-wrap">
+              <img class="card-portrait" loading="lazy" decoding="async" src="assets/images/players/First%20Touch%20FC/Yahya.webp" alt="Portrait of Yahya" onerror="this.src='assets/images/players/player-placeholder.webp'" />
+            </div>
+            <span class="card-goals">3 CLEAN SHEETS</span>
+            <div class="card-name-plate">
+              <span class="card-first">FIRST TOUCH FC</span>
+              <span class="card-surname">YAHYA</span>
+            </div>
+          </a>
+
+          <a href="profile.html?player=u5s-manish" class="player-card" aria-label="Manish, United 5's, 2 clean sheets">
+            <div class="card-bg card-bg--normal"></div>
+            <div class="card-bg card-bg--hover"></div>
+            <div class="card-portrait-wrap">
+              <img class="card-portrait" loading="lazy" decoding="async" src="assets/images/players/United%205's/Manish.webp" alt="Portrait of Manish" onerror="this.src='assets/images/players/player-placeholder.webp'" />
+            </div>
+            <span class="card-goals">2 CLEAN SHEETS</span>
+            <div class="card-name-plate">
+              <span class="card-first">UNITED 5'S</span>
+              <span class="card-surname">MANISH</span>
+            </div>
+          </a>
+
+          <a href="profile.html?player=cf-barath" class="player-card" aria-label="Barath, Crescents FC, 2 clean sheets">
+            <div class="card-bg card-bg--normal"></div>
+            <div class="card-bg card-bg--hover"></div>
+            <div class="card-portrait-wrap">
+              <img class="card-portrait" loading="lazy" decoding="async" src="assets/images/players/Crescents%20FC/Barath.webp" alt="Portrait of Barath" onerror="this.src='assets/images/players/player-placeholder.webp'" />
+            </div>
+            <span class="card-goals">2 CLEAN SHEETS</span>
+            <div class="card-name-plate">
+              <span class="card-first">CRESCENTS FC</span>
+              <span class="card-surname">BARATH</span>
+            </div>
+          </a>
+
+          <a href="profile.html?player=grvty-yashwant" class="player-card player-card--placeholder" aria-label="Yashwant, GRVTY FC, 2 clean sheets">
+            <div class="card-bg card-bg--normal"></div>
+            <div class="card-bg card-bg--hover"></div>
+            <div class="card-portrait-wrap">
+              <img class="card-portrait" loading="lazy" decoding="async" src="assets/images/players/player-placeholder.webp" alt="Portrait of Yashwant" onerror="this.src='assets/images/players/player-placeholder.webp'" />
+            </div>
+            <span class="card-goals">2 CLEAN SHEETS</span>
+            <div class="card-name-plate">
+              <span class="card-first">GRVTY FC</span>
+              <span class="card-surname">YASHWANT</span>
+            </div>
+          </a>
+
+          <a href="profile.html?player=pfc-aashish" class="player-card" aria-label="Aashish, Passion FC, 2 clean sheets">
+            <div class="card-bg card-bg--normal"></div>
+            <div class="card-bg card-bg--hover"></div>
+            <div class="card-portrait-wrap">
+              <img class="card-portrait" loading="lazy" decoding="async" src="assets/images/players/Passion%20FC/Aashish.webp" alt="Portrait of Aashish" onerror="this.src='assets/images/players/player-placeholder.webp'" />
+            </div>
+            <span class="card-goals">2 CLEAN SHEETS</span>
+            <div class="card-name-plate">
+              <span class="card-first">PASSION FC</span>
+              <span class="card-surname">AASHISH</span>
+            </div>
+          </a>
+        </div>
+        <button class="carousel-btn carousel-btn--next" aria-label="Next goalkeeper">›</button>
+      </div>
+    </section>
+
+    <!-- 7. Partners and sponsors -->
     <section class="partners-section">
       <div class="partners-header">
         <h2 class="partners-title">OUR PARTNERS</h2>
@@ -426,7 +504,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- 7. Final registration CTA -->
+    <!-- 8. Final registration CTA -->
     <section class="cta-banner">
       <div class="cta-inner">
         <div class="cta-content">
@@ -506,6 +584,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     initCarousel('.teams-track', '.teams-carousel .carousel-btn--prev', '.teams-carousel .carousel-btn--next');
     initCarousel('.featured-players-track', '.featured-players .carousel-btn--prev', '.featured-players .carousel-btn--next');
+    initCarousel('.keeper-players-track', '.keeper-players .carousel-btn--prev', '.keeper-players .carousel-btn--next');
     initCarousel('.mw-track', '.mw-carousel .carousel-btn--prev', '.mw-carousel .carousel-btn--next');
 
     // Swiper hero carousel initialization.
