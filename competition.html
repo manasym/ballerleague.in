@@ -83,23 +83,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Section 01: Compact Competition Hero -->
     <header class="comp-hero">
       <div class="comp-hero-inner">
-        <span class="comp-matchday">SEASON 02 · GROUP STAGE</span>
+        <span class="comp-matchday">SEASON 02 · PLAYOFFS</span>
         <h1 class="comp-title">BALLER LEAGUE COMPETITION</h1>
         <p class="comp-dek">RESULTS · FIXTURES · STANDINGS</p>
         <p class="comp-venue">Play365 Vidyaranyapura · Bengaluru</p>
       </div>
     </header>
-
-    <!-- Matchweek 2 fixture posters -->
-    <section class="mw-section" id="mwFixtures" aria-labelledby="mwCompTitle">
-      <div class="mw-head">
-        <div>
-          <span class="mw-eyebrow">Matchweek 2 &middot; 15 November &middot; 16 fixtures</span>
-          <h2 class="mw-title" id="mwCompTitle">Matchweek 2 Results</h2>
-        </div>
-      </div>
-      <div class="mw-grid" data-matchweek></div>
-    </section>
 
     <!-- Section 02 - Match Centre -->
     <section class="match-centre">
@@ -157,7 +146,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tbody>
         </table>
       </div>
-      <p class="standings-note" id="standingsNote">Group A and Group B · Matchday 2: 14 of 16 played · 5 Group A fixtures to be rescheduled.</p>
+      <p class="standings-note" id="standingsNote">Group stage final · Top four in each group advanced to the play-in · Velocity FC withdrew.</p>
     </section>
 
     <!-- Section 04b: Top Scorers -->
@@ -180,13 +169,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tbody>
         </table>
       </div>
-      <p class="standings-note">Top 10 scorers after Matchday 2 · <a href="players.html">all squads on the Players page</a></p>
+      <p class="standings-note">Season 2 top 10 · Includes manually recorded MD1 goals missing from First Draft's event feed · <a href="players.html">all squads on the Players page</a></p>
     </section>
 
     <!-- Section 05: Matchday Event Feed -->
     <section class="matchday-events">
       <div class="events-header">
-        <h2 class="events-title">Matchday Events</h2>
+        <h2 class="events-title">Latest Events</h2>
         <div class="event-filter">
           <button class="event-filter-btn active" data-filter="all" aria-pressed="true">All Events</button>
           <button class="event-filter-btn" data-filter="goal" aria-pressed="false">Goals</button>
@@ -269,7 +258,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Motion (motion.dev, pinned) drives the fixture card animation; cards stay static without it -->
   <script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js" defer></script>
-  <script src="js/matchweek.js" defer></script>
 
   <script>
     /* --------------------------------------------------------------
@@ -302,147 +290,114 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     const competitionData = {
       season: "SEASON 02",
-      matchday: "GROUP STAGE",
+      matchday: "PLAYOFFS",
       venue: "Play365 Vidyaranyapura · Bengaluru",
                   matches: [
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Velocity FC", crest: CREST.velocity }, score: null, status: "POSTPONED" },
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 3, away: 0 }, status: "FULL TIME", scorers: { home: ["Chethan 2"], away: [] }, report: "news-matchday-1-recap.html" },
+        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 3, away: 0 }, status: "FULL TIME", scorers: { home: ["Chethan 2"], away: [] }, report: "news-matchday-1-recap.html" },
         { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "WLWG FC", crest: CREST.wlwg }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 4, away: 2 }, status: "FULL TIME", scorers: { home: ["Daniel 2", "Rishabh", "Puneeth"], away: ["Shree", "Rohan"] }, report: "news-wlwg-comeback.html" },
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 1, away: 2 }, status: "FULL TIME", scorers: { home: ["Aju"], away: ["Hari", "Subbaiah"] }, report: "news-matchday-1-recap.html" },
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: null, status: "POSTPONED" },
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: null, status: "POSTPONED" },
+        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 1, away: 2 }, status: "FULL TIME", scorers: { home: ["Aju"], away: ["Hari", "Subbaiah"] }, report: "news-matchday-1-recap.html" },
         { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: { home: 3, away: 1 }, status: "FULL TIME", scorers: { home: ["AD 2", "Hakee Zyech"], away: ["Uthappa"] }, report: "news-matchday-1-recap.html" },
-        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 10, away: 2 }, status: "FULL TIME", scorers: { home: ["Adnan 4", "Fazil 3", "Abhinav", "Aju", "Mathai"], away: ["Shree 2"] }, report: "news-bangalore-grafters-10-2.html" },
+        { group: "A", matchday: "MD1", date: "01 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 10, away: 2 }, status: "FULL TIME", scorers: { home: ["Adnan 4", "Fazil 3", "Abhinav", "Aju", "Mathai"], away: ["Shree 2"] }, report: "news-bangalore-grafters-10-2.html" },
+        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 7, away: 1 }, status: "FULL TIME", scorers: { home: ["Darshan 6", "Vishwa"], away: ["Avinash"] }, report: "news-darshan-eight-goals-legacy-ffa.html" },
         { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Falcons FC", crest: CREST.falcons }, score: { home: 4, away: 1 }, status: "FULL TIME", scorers: { home: ["Yashwanth 2", "Ankit", "Nitesh"], away: ["Own goal (Swapnil)"] }, report: "news-united-5s-4-1-falcons.html" },
-        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:00 PM", pitch: "Turf 2", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 7, away: 1 }, status: "FULL TIME", scorers: { home: ["Darshan 6", "Vishwa"], away: ["Avinash"] }, report: "news-darshan-eight-goals-legacy-ffa.html" },
         { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "Passion FC", crest: CREST.passion }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 4, away: 1 }, status: "FULL TIME", scorers: { home: ["Dhruv", "Shreyas", "Dilsher", "Wani"], away: ["Sanjay"] }, report: "news-passion-fc-two-wins.html" },
-        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:30 PM", pitch: "Turf 2", home: { name: "First Touch FC", crest: CREST.firstTouch }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 3, away: 0 }, status: "FULL TIME", scorers: { home: ["Danish 2", "Muied"], away: [] }, report: "news-group-b-matchday-1-recap.html" },
+        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "First Touch FC", crest: CREST.firstTouch }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 3, away: 0 }, status: "FULL TIME", scorers: { home: ["Danish 2", "Muied"], away: [] }, report: "news-group-b-matchday-1-recap.html" },
+        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Falcons FC", crest: CREST.falcons }, score: { home: 2, away: 1 }, status: "FULL TIME", scorers: { home: ["Sai", "Sam"], away: ["Alvin jr"] }, report: "news-group-b-matchday-1-recap.html" },
         { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "United 5's", crest: CREST.u5 }, score: { home: 5, away: 1 }, status: "FULL TIME", scorers: { home: ["Darshan 2", "Vky 2", "Trippzy"], away: ["Ankit"] }, report: "news-darshan-eight-goals-legacy-ffa.html" },
-        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:00 PM", pitch: "Turf 2", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Falcons FC", crest: CREST.falcons }, score: { home: 2, away: 1 }, status: "FULL TIME", scorers: { home: ["Sai", "Sam"], away: ["Alvin jr"] }, report: "news-group-b-matchday-1-recap.html" },
         { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:30 PM", pitch: "Turf 1", home: { name: "Passion FC", crest: CREST.passion }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 4, away: 3 }, status: "FULL TIME", scorers: { home: ["Dilsher 3", "Wani"], away: ["Maaziee 2", "Chetan"] }, report: "news-passion-fc-two-wins.html" },
-        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:30 PM", pitch: "Turf 2", home: { name: "Crescents FC", crest: CREST.crescents }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 3, away: 2 }, status: "FULL TIME", scorers: { home: ["Sanjay 2", "Manoj"], away: ["Muied 2"] }, report: "news-crescents-first-touch-3-2.html" },
+        { group: "B", matchday: "MD1", date: "01 Nov 2026", time: "5:30 PM", pitch: "Turf 1", home: { name: "Crescents FC", crest: CREST.crescents }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 3, away: 2 }, status: "FULL TIME", scorers: { home: ["Sanjay 2", "Manoj"], away: ["Muied 2"] }, report: "news-crescents-first-touch-3-2.html" },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Legacy FFA", crest: CREST.legacy }, score: { home: 1, away: 3 }, status: "FULL TIME", scorers: { home: ["Jadhav"], away: ["Kailash", "Darshan", "Vky"] } },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "Crescents FC", crest: CREST.crescents }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 2, away: 1 }, status: "FULL TIME" },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 4, away: 0 }, status: "FULL TIME", scorers: { home: ["Harsh", "Yashwanth 2", "Ankit"], away: [] } },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "Passion FC", crest: CREST.passion }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 4, away: 0 }, status: "FULL TIME" },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 2, away: 1 }, status: "FULL TIME", scorers: { home: ["Darshan", "Vishwa"], away: ["Pavan"] } },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 0, away: 5 }, status: "FULL TIME", scorers: { home: [], away: ["Maaziee 4", "Chetan"] } },
-        { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 1, away: 7 }, status: "FULL TIME", scorers: { home: ["Sam"], away: ["Babs 4", "Wani 2", "Vijin"] } },
         { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 3, away: 1 }, status: "FULL TIME", scorers: { home: ["Yashwanth", "Nitesh 2"], away: ["Hamza"] } },
-        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 4, away: 1 }, status: "FULL TIME", scorers: { home: ["Arjun M 2", "Amol", "APR"], away: ["Adi"] } },
+        { group: "B", matchday: "MD2", date: "15 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 1, away: 8 }, status: "FULL TIME" },
         { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:00 PM", pitch: "Turf 2", home: { name: "Walkalone FC", crest: CREST.walkalone }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 1, away: 5 }, status: "FULL TIME", scorers: { home: ["Rishi"], away: ["Shukla 3", "Hari 2"] } },
-        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 0, away: 0 }, status: "FULL TIME", scorers: { home: [], away: [] } },
+        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 4, away: 1 }, status: "FULL TIME", scorers: { home: ["Arjun M 2", "Amol", "APR"], away: ["Adi"] } },
         { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:30 PM", pitch: "Turf 2", home: { name: "WLWG FC", crest: CREST.wlwg }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: { home: 0, away: 8 }, status: "FULL TIME", scorers: { home: [], away: ["Faisal 2", "Anand 5", "Fazil"] } },
-        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 1, away: 2 }, status: "FULL TIME", scorers: { home: ["Srinivas"], away: ["Shree 2"] } },
+        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 0, away: 3 }, status: "W/O" },
         { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:00 PM", pitch: "Turf 2", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 1, away: 3 }, status: "FULL TIME", scorers: { home: ["Kanav"], away: ["Shukla 2", "Hari"] } },
-        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:30 PM", pitch: "Turf 1", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: null, status: "POSTPONED" },
-        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:30 PM", pitch: "Turf 2", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: null, status: "POSTPONED" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Crescents FC", crest: CREST.crescents }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:00 PM", pitch: "Turf 2", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Passion FC", crest: CREST.passion }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:30 PM", pitch: "Turf 2", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Crescents FC", crest: CREST.crescents }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:00 PM", pitch: "Turf 2", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Passion FC", crest: CREST.passion }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:30 PM", pitch: "Turf 1", home: { name: "Veltrix United", crest: CREST.veltrix }, away: { name: "NBFC", crest: CREST.nbfc }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:30 PM", pitch: "Turf 2", home: { name: "First Touch FC", crest: CREST.firstTouch }, away: { name: "Legacy FFA", crest: CREST.legacy }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: null, status: "UPCOMING" },
-        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Passion FC", crest: CREST.passion }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: null, status: "UPCOMING" },
-        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Crescents FC", crest: CREST.crescents }, score: null, status: "UPCOMING" },
+        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 1, away: 2 }, status: "FULL TIME", scorers: { home: ["Srinivas"], away: ["Shree 2"] } },
+        { group: "A", matchday: "MD2", date: "15 Nov 2026", time: "5:30 PM", pitch: "Turf 2", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: { home: 0, away: 3 }, status: "W/O" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: { home: 0, away: 3 }, status: "W/O" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 1, away: 1 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: { home: 3, away: 5 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 1, away: 2 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 0, away: 3 }, status: "W/O" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: { home: 2, away: 0 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 6, away: 1 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD3", date: "22 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 3, away: 0 }, status: "W/O" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:00 PM", pitch: "Turf 2", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 4, away: 2 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:00 PM", pitch: "Turf 1", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 5, away: 4 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:30 PM", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 7, away: 3 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "4:30 PM", pitch: "Turf 2", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 2, away: 3 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:00 PM", pitch: "Turf 2", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 3, away: 3 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:00 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 0, away: 1 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:30 PM", pitch: "Turf 2", home: { name: "First Touch FC", crest: CREST.firstTouch }, away: { name: "Legacy FFA", crest: CREST.legacy }, score: { home: 1, away: 2 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD3", date: "22 Nov 2026", time: "5:30 PM", pitch: "Turf 1", home: { name: "Veltrix United", crest: CREST.veltrix }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 7, away: 3 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD1", date: "28 Nov 2026", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 2, away: 5 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:00 PM", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: { home: 1, away: 5 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:00 PM", pitch: "Turf 2", home: { name: "NEXUS FC", crest: CREST.nexus }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: { home: 2, away: 1 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:30 PM", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "United 4th Phase", crest: CREST.u4 }, score: { home: 0, away: 3 }, status: "W/O" },
+        { group: "A", matchday: "MD4", date: "29 Nov 2026", time: "12:30 PM", pitch: "Turf 2", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 7, away: 0 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:00 PM", pitch: "Turf 2", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 0, away: 1 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:00 PM", pitch: "Turf 1", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 0, away: 1 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:30 PM", pitch: "Turf 2", home: { name: "NBFC", crest: CREST.nbfc }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 2, away: 5 }, status: "FULL TIME" },
+        { group: "B", matchday: "MD4", date: "29 Nov 2026", time: "1:30 PM", pitch: "Turf 1", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 3, away: 1 }, status: "FULL TIME" },
+        { group: "A", matchday: "MD1", date: "29 Nov 2026", pitch: "Turf 1", home: { name: "Velocity FC", crest: CREST.velocity }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 0, away: 3 }, status: "W/O" },
+        { group: "A", matchday: "MD1", date: "29 Nov 2026", pitch: "Turf 1", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "Velocity FC", crest: CREST.velocity }, score: { home: 3, away: 0 }, status: "W/O" },
+        { group: "A", matchday: "MD2", date: "29 Nov 2026", pitch: "Turf 1", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "WLWG FC", crest: CREST.wlwg }, score: { home: 3, away: 2 }, status: "FULL TIME" },
+        { group: null, matchday: "Play-in", date: "29 Nov 2026", home: { name: "United 5's", crest: CREST.u5 }, away: { name: "Veltrix United", crest: CREST.veltrix }, score: { home: 5, away: 0 }, status: "FULL TIME" },
+        { group: null, matchday: "Play-in", date: "29 Nov 2026", home: { name: "Crescents FC", crest: CREST.crescents }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 0, away: 0 }, status: "PENS", note: "First Touch FC won 2-0 on penalties" },
+        { group: null, matchday: "Play-in", date: "29 Nov 2026", home: { name: "First Draft FC", crest: CREST.firstDraft }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 1, away: 0 }, status: "FULL TIME" },
+        { group: null, matchday: "Play-in", date: "29 Nov 2026", home: { name: "GRVTY FC", crest: CREST.grvty }, away: { name: "Walkalone FC", crest: CREST.walkalone }, score: { home: 3, away: 0 }, status: "FULL TIME" },
+        { group: null, matchday: "Quarter-final", date: "06 Dec 2026", pitch: "Turf 1", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "First Draft FC", crest: CREST.firstDraft }, score: { home: 5, away: 0 }, status: "FULL TIME" },
+        { group: null, matchday: "Quarter-final", date: "06 Dec 2026", pitch: "Turf 2", home: { name: "Passion FC", crest: CREST.passion }, away: { name: "GRVTY FC", crest: CREST.grvty }, score: { home: 5, away: 1 }, status: "FULL TIME" },
+        { group: null, matchday: "Quarter-final", date: "06 Dec 2026", pitch: "Turf 2", home: { name: "Bangalore Grafters FC", crest: CREST.blr }, away: { name: "United 5's", crest: CREST.u5 }, score: { home: 3, away: 1 }, status: "FULL TIME" },
+        { group: null, matchday: "Quarter-final", date: "06 Dec 2026", pitch: "Turf 1", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "First Touch FC", crest: CREST.firstTouch }, score: { home: 6, away: 3 }, status: "FULL TIME" },
+        { group: null, matchday: "Semi-final", date: "06 Dec 2026", pitch: "Turf 2", home: { name: "Legacy FFA", crest: CREST.legacy }, away: { name: "Passion FC", crest: CREST.passion }, score: { home: 4, away: 2 }, status: "FULL TIME" },
+        { group: null, matchday: "Semi-final", date: "06 Dec 2026", pitch: "Turf 1", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "Bangalore Grafters FC", crest: CREST.blr }, score: { home: 4, away: 1 }, status: "FULL TIME" },
+        { group: null, matchday: "Final", date: "TBD", home: { name: "United 4th Phase", crest: CREST.u4 }, away: { name: "Legacy FFA", crest: CREST.legacy }, score: null, status: "UPCOMING" }
       ],
       groups: {
         A: [
-          { pos: 1, name: "United 4th Phase", crest: CREST.u4, p: 4, w: 4, d: 0, l: 0, gd: "+9", pts: 12 },
-          { pos: 2, name: "Bangalore Grafters FC", crest: CREST.blr, p: 3, w: 2, d: 0, l: 1, gd: "+15", pts: 6 },
-          { pos: 3, name: "First Draft FC", crest: CREST.firstDraft, p: 2, w: 1, d: 0, l: 1, gd: "+1", pts: 3 },
-          { pos: 4, name: "NEXUS FC", crest: CREST.nexus, p: 3, w: 1, d: 0, l: 2, gd: "-1", pts: 3 },
-          { pos: 5, name: "WLWG FC", crest: CREST.wlwg, p: 3, w: 1, d: 0, l: 2, gd: "-8", pts: 3 },
-          { pos: 6, name: "Walkalone FC", crest: CREST.walkalone, p: 4, w: 1, d: 0, l: 3, gd: "-13", pts: 3 },
-          { pos: 7, name: "Velocity FC", crest: CREST.velocity, p: 1, w: 0, d: 1, l: 0, gd: "0", pts: 1 },
-          { pos: 8, name: "GRVTY FC", crest: CREST.grvty, p: 2, w: 0, d: 1, l: 1, gd: "-3", pts: 1 }
+          { pos: 1, name: "United 4th Phase", crest: CREST.u4, p: 7, w: 7, d: 0, l: 0, gd: "+16", pts: 21 },
+          { pos: 2, name: "Bangalore Grafters FC", crest: CREST.blr, p: 7, w: 6, d: 0, l: 1, gd: "+29", pts: 18 },
+          { pos: 3, name: "GRVTY FC", crest: CREST.grvty, p: 7, w: 4, d: 0, l: 3, gd: "+6", pts: 12 },
+          { pos: 4, name: "First Draft FC", crest: CREST.firstDraft, p: 7, w: 3, d: 1, l: 3, gd: "-1", pts: 10 },
+          { pos: 5, name: "NEXUS FC", crest: CREST.nexus, p: 7, w: 3, d: 0, l: 4, gd: "-3", pts: 9 },
+          { pos: 6, name: "Walkalone FC", crest: CREST.walkalone, p: 7, w: 2, d: 1, l: 4, gd: "-17", pts: 7 },
+          { pos: 7, name: "WLWG FC", crest: CREST.wlwg, p: 7, w: 2, d: 0, l: 5, gd: "-9", pts: 6 },
+          { pos: 8, name: "Velocity FC", crest: CREST.velocity, p: 7, w: 0, d: 0, l: 7, gd: "-21", pts: 0 }
         ],
         B: [
-          { pos: 1, name: "Passion FC", crest: CREST.passion, p: 4, w: 4, d: 0, l: 0, gd: "+14", pts: 12 },
-          { pos: 2, name: "Legacy FFA", crest: CREST.legacy, p: 4, w: 4, d: 0, l: 0, gd: "+13", pts: 12 },
-          { pos: 3, name: "United 5's", crest: CREST.u5, p: 4, w: 3, d: 0, l: 1, gd: "+5", pts: 9 },
-          { pos: 4, name: "Crescents FC", crest: CREST.crescents, p: 4, w: 2, d: 0, l: 2, gd: "-2", pts: 6 },
-          { pos: 5, name: "Veltrix United", crest: CREST.veltrix, p: 4, w: 1, d: 0, l: 3, gd: "0", pts: 3 },
-          { pos: 6, name: "First Touch FC", crest: CREST.firstTouch, p: 4, w: 1, d: 0, l: 3, gd: "-4", pts: 3 },
-          { pos: 7, name: "NBFC", crest: CREST.nbfc, p: 4, w: 1, d: 0, l: 3, gd: "-15", pts: 3 },
-          { pos: 8, name: "Falcons FC", crest: CREST.falcons, p: 4, w: 0, d: 0, l: 4, gd: "-11", pts: 0 }
+          { pos: 1, name: "Legacy FFA", crest: CREST.legacy, p: 7, w: 6, d: 0, l: 1, gd: "+17", pts: 18 },
+          { pos: 2, name: "Passion FC", crest: CREST.passion, p: 7, w: 5, d: 1, l: 1, gd: "+14", pts: 16 },
+          { pos: 3, name: "United 5's", crest: CREST.u5, p: 7, w: 5, d: 0, l: 2, gd: "+8", pts: 15 },
+          { pos: 4, name: "Crescents FC", crest: CREST.crescents, p: 7, w: 4, d: 0, l: 3, gd: "+1", pts: 12 },
+          { pos: 5, name: "First Touch FC", crest: CREST.firstTouch, p: 7, w: 3, d: 0, l: 4, gd: "-3", pts: 9 },
+          { pos: 6, name: "Veltrix United", crest: CREST.veltrix, p: 7, w: 2, d: 0, l: 5, gd: "-2", pts: 6 },
+          { pos: 7, name: "Falcons FC", crest: CREST.falcons, p: 7, w: 1, d: 1, l: 5, gd: "-11", pts: 4 },
+          { pos: 8, name: "NBFC", crest: CREST.nbfc, p: 7, w: 1, d: 0, l: 6, gd: "-24", pts: 3 }
         ]
       },
-      // Group A and Group B scorer data supplied after Matchday 2.
+      // Season 2 leading scorers from the tournament stats page.
       scorers: [
-        { name: "Darshan", team: "Legacy FFA", goals: 10, profile: "lffa-darshan" },
-        { name: "Maaziee", team: "Veltrix United", goals: 6, profile: "vu-maaziee" },
-        { name: "Anand", team: "Bangalore Grafters FC", goals: 5, profile: "bgfc-anand" },
-        { name: "Shree", team: "Walkalone FC", goals: 5, profile: "wfc-shree" },
-        { name: "Shukla", team: "United 4th Phase", goals: 5, profile: "u4p-shukla" },
-        { name: "Yashwanth", team: "United 5's", goals: 5, profile: "u5s-yashwanth" },
-        { name: "Adnan", team: "Bangalore Grafters FC", goals: 4, profile: "bgfc-adnan" },
-        { name: "Babs", team: "Passion FC", goals: 4, profile: "pfc-babs" },
-        { name: "Dilsher", team: "Passion FC", goals: 4, profile: "pfc-dilsher" },
-        { name: "Fazil", team: "Bangalore Grafters FC", goals: 4, profile: "bgfc-fazil" },
-        { name: "Hari", team: "United 4th Phase", goals: 4, profile: "u4p-hari" },
-        { name: "Wani", team: "Passion FC", goals: 4, profile: "pfc-wani" },
-        { name: "Ankit", team: "United 5's", goals: 3, profile: "u5s-ankit" },
-        { name: "Muied", team: "First Touch FC", goals: 3, profile: "ftfc-muied" },
-        { name: "Nitesh", team: "United 5's", goals: 3, profile: "u5s-nitesh" },
-        { name: "Sanjay", team: "Crescents FC", goals: 3, profile: "cf-sanjay" },
-        { name: "Vky", team: "Legacy FFA", goals: 3, profile: "lffa-vky" },
-        { name: "AD", team: "United 4th Phase", goals: 2, profile: "u4p-ad" },
-        { name: "Aju", team: "Bangalore Grafters FC", goals: 2, profile: "bgfc-aju" },
-        { name: "Arjun M", team: "First Draft FC", goals: 2, profile: "fdfc-arjun" },
-        { name: "Chetan", team: "Veltrix United", goals: 2, profile: "vu-chetan" },
-        { name: "Chethan", team: "NEXUS FC", goals: 2, profile: "nexus-chethan" },
-        { name: "Daniel", team: "WLWG FC", goals: 2, profile: "wlwg-daniel" },
-        { name: "Danish", team: "First Touch FC", goals: 2, profile: "ftfc-danish" },
-        { name: "Faisal", team: "Bangalore Grafters FC", goals: 2, profile: "bgfc-faisal" },
-        { name: "Sam", team: "NBFC", goals: 2, profile: "nbfc-sam" },
-        { name: "Vishwa", team: "Legacy FFA", goals: 2, profile: "lffa-vishwa" },
-        { name: "Abhinav", team: "Bangalore Grafters FC", goals: 1, profile: "bgfc-abhinav" },
-        { name: "Adi", team: "NEXUS FC", goals: 1, profile: "nexus-adi" },
-        { name: "Alvin jr", team: "Falcons FC", goals: 1, profile: "ff-alvin-jr" },
-        { name: "Amol", team: "First Draft FC", goals: 1, profile: "fdfc-amol" },
-        { name: "APR", team: "First Draft FC", goals: 1, profile: "fdfc-apr" },
-        { name: "Avinash", team: "NBFC", goals: 1, profile: "nbfc-avinash" },
-        { name: "Dhruv", team: "Passion FC", goals: 1, profile: "pfc-dhruv" },
-        { name: "Hakee Zyech", team: "United 4th Phase", goals: 1, profile: "u4p-hakee-zyech" },
-        { name: "Hamza", team: "First Touch FC", goals: 1, profile: "ftfc-hamza" },
-        { name: "Harsh", team: "United 5's", goals: 1, profile: "u5s-harsh" },
-        { name: "Jadhav", team: "Falcons FC", goals: 1, profile: "ff-jadhav" },
-        { name: "Kailash", team: "Legacy FFA", goals: 1, profile: "lffa-kailash" },
-        { name: "Kanav", team: "First Draft FC", goals: 1, profile: "fdfc-kanav" },
-        { name: "Manoj", team: "Crescents FC", goals: 1, profile: "cf-manoj" },
-        { name: "Mathai", team: "Bangalore Grafters FC", goals: 1, profile: "bgfc-mathai" },
-        { name: "Pavan", team: "Crescents FC", goals: 1, profile: "cf-pavan" },
-        { name: "Puneeth", team: "WLWG FC", goals: 1, profile: "wlwg-puneeth" },
-        { name: "Rishabh", team: "WLWG FC", goals: 1, profile: "wlwg-rishabh" },
-        { name: "Rishi", team: "Walkalone FC", goals: 1, profile: "wfc-rishi" },
-        { name: "Rohan", team: "Walkalone FC", goals: 1, profile: "wfc-rohan" },
-        { name: "Sai", team: "NBFC", goals: 1, profile: "nbfc-sai" },
-        { name: "Shreyas", team: "Passion FC", goals: 1, profile: "pfc-shreyas" },
-        { name: "Srinivas", team: "NEXUS FC", goals: 1, profile: "nexus-srinivas" },
-        { name: "Subbaiah", team: "United 4th Phase", goals: 1, profile: "u4p-subbaiah" },
-        { name: "Trippzy", team: "Legacy FFA", goals: 1, profile: "lffa-trippzy" },
-        { name: "Uthappa", team: "WLWG FC", goals: 1, profile: "wlwg-uthappa" },
-        { name: "Vijin", team: "Passion FC", goals: 1, profile: "pfc-vijin" }
+        { name: "Darshan", team: "Legacy FFA", goals: 15, profile: "lffa-darshan" },
+        { name: "Wani", team: "Passion FC", goals: 12, profile: "pfc-wani" },
+        { name: "Maaziee", team: "Veltrix United", goals: 12, profile: "vu-maaziee" },
+        { name: "Shukla", team: "United 4th Phase", goals: 9, profile: "u4p-shukla" },
+        { name: "Abhi", team: "GRVTY FC", goals: 8, profile: "grvty-abhi" },
+        { name: "Fazil", team: "Bangalore Grafters FC", goals: 8, profile: "bgfc-fazil" },
+        { name: "Vky", team: "Legacy FFA", goals: 8, profile: "lffa-vky" },
+        { name: "Athing", team: "United 5's", goals: 7, profile: "u5s-athing" },
+        { name: "Dingi", team: "GRVTY FC", goals: 7, profile: "grvty-dingi" },
+        { name: "Faisal", team: "Bangalore Grafters FC", goals: 6, profile: "bgfc-faisal" }
       ],
       events: [
-        { time: "FT", player: "Chethan", team: "NEXUS FC", label: "2 goals", type: "goal", score: "3-0" },
+{ time: "FT", player: "Chethan", team: "NEXUS FC", label: "2 goals", type: "goal", score: "3-0" },
         { time: "FT", player: "GRVTY FC", team: "Official result", label: "Walkover: 3-0 awarded", type: "announcement", score: "3-0" },
         { time: "FT", player: "Hari", team: "United 4th Phase", label: "Goal", type: "goal", score: "1-2" },
         { time: "FT", player: "Subbaiah", team: "United 4th Phase", label: "Goal", type: "goal", score: "1-2" },
@@ -522,7 +477,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         { time: "FT", player: "Hari", team: "United 4th Phase", label: "Goal", type: "goal", score: "1-3" },
         { time: "FT", player: "Kanav", team: "First Draft FC", label: "Goal", type: "goal", score: "1-3" },
         { time: "FT", player: "Srinivas", team: "NEXUS FC", label: "Goal", type: "goal", score: "1-2" },
-        { time: "FT", player: "Shree", team: "Walkalone FC", label: "2 goals", type: "goal", score: "1-2" }
+        { time: "FT", player: "Shree", team: "Walkalone FC", label: "2 goals", type: "goal", score: "1-2" },
+        { time: "FT", player: "Crescents FC", team: "Play-in", label: "Lost 0-0 (0-2 pens) to First Touch FC", type: "announcement", score: "0-0" },
+        { time: "FT", player: "United 5's", team: "Play-in", label: "Beat Veltrix United 5-0", type: "announcement", score: "5-0" },
+        { time: "FT", player: "First Draft FC", team: "Play-in", label: "Beat NEXUS FC 1-0", type: "announcement", score: "1-0" },
+        { time: "FT", player: "GRVTY FC", team: "Play-in", label: "Beat Walkalone FC 3-0", type: "announcement", score: "3-0" },
+        { time: "FT", player: "Legacy FFA", team: "Quarter-final", label: "Beat First Draft FC 5-0", type: "announcement", score: "5-0" },
+        { time: "FT", player: "Passion FC", team: "Quarter-final", label: "Beat GRVTY FC 5-1", type: "announcement", score: "5-1" },
+        { time: "FT", player: "Bangalore Grafters FC", team: "Quarter-final", label: "Beat United 5's 3-1", type: "announcement", score: "3-1" },
+        { time: "FT", player: "United 4th Phase", team: "Quarter-final", label: "Beat First Touch FC 6-3", type: "announcement", score: "6-3" },
+        { time: "FT", player: "Legacy FFA", team: "Semi-final", label: "Beat Passion FC 4-2", type: "announcement", score: "4-2" },
+        { time: "FT", player: "United 4th Phase", team: "Semi-final", label: "Beat Bangalore Grafters FC 4-1", type: "announcement", score: "4-1" },
+        { time: "TBD", player: "United 4th Phase", team: "Final", label: "vs Legacy FFA · date to be confirmed", type: "announcement", score: "—" }
       ],
       playerOfTheDay: null,
       nextUp: null
@@ -540,7 +506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function fixtureStatusClass(status) {
       const s = (status || "").toUpperCase();
       if (s === "LIVE") return "fixture-status--live";
-      if (s === "FULL TIME") return "fixture-status--fulltime";
+      if (s === "FULL TIME" || s === "W/O" || s === "PENS") return "fixture-status--fulltime";
       if (s === "UPCOMING") return "fixture-status--upcoming";
       if (s === "HALF-TIME") return "fixture-status--live";
       return "";
@@ -554,6 +520,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (s === "HALF-TIME") return "HALF TIME";
       if (s === "POSTPONED") return "POSTPONED";
       return status || "—";
+    }
+
+    function matchContext(match) {
+      return match.group ? `Group ${match.group} · ${match.matchday}` : match.matchday;
     }
 
     function formatScore(match) {
@@ -583,7 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (filter === "all") return true;
         if (filter === "live") return m.status.toUpperCase() === "LIVE";
         if (filter === "upcoming") return m.status.toUpperCase() === "UPCOMING";
-        if (filter === "completed") return m.status.toUpperCase() === "FULL TIME" || m.status.toUpperCase() === "HALF-TIME";
+        if (filter === "completed") return ["FULL TIME", "HALF-TIME", "W/O", "PENS"].includes(m.status.toUpperCase());
         return true;
       });
 
@@ -611,7 +581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         card.innerHTML = `
           <div class="match-card-header">
-            <span class="match-pitch">Group ${match.group || "—"} · ${match.matchday || ""}</span>
+            <span class="match-pitch">${matchContext(match)}</span>
             <span class="match-status-badge ${statusClass(match.status)}">${statusLabel(match.status)}</span>
           </div>
           <div class="match-score">
@@ -629,6 +599,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             (match.scorers.home.length ? '<span><strong>' + match.home.name + '</strong> ' + match.scorers.home.join(", ") + '</span>' : '') +
             (match.scorers.away.length ? '<span><strong>' + match.away.name + '</strong> ' + match.scorers.away.join(", ") + '</span>' : '') +
           '</div>' : ''}
+          ${match.note ? '<div class="match-scorers">' + match.note + '</div>' : ''}
           <div class="match-card-footer">
             <div class="match-meta">
               <span>${match.date || "TBD"}</span>
@@ -662,7 +633,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         row.innerHTML = `
           <span class="fixture-id">M${index + 1}</span>
           <span class="fixture-time">${match.time || "—"}<span class="fixture-date">${match.date || ""}</span></span>
-          <span class="fixture-pitch">Group ${match.group || "—"} · ${match.pitch || ""}</span>
+          <span class="fixture-pitch">${matchContext(match)}${match.pitch ? " · " + match.pitch : ""}</span>
           <div class="fixture-teams">
             <div class="fixture-team">
               <img src="${match.home.crest}" alt="${match.home.name} crest" class="fixture-crest" loading="lazy" />
@@ -715,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
       });
 
-      note.textContent = "Group A and Group B · Matchday 2: 14 of 16 played · 5 Group A fixtures to be rescheduled.";
+      note.textContent = "Group stage final · Top four in each group advanced to the play-in · Velocity FC withdrew.";
     }
 
     /* --------------------------------------------------------------
