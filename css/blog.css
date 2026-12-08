@@ -45,3 +45,19 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* On phones the archive reads better as a vertical stack than a long
+   33-card horizontal swipe strip. */
+@media (max-width: 640px) {
+  .article-grid--news {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .article-grid--news .article-card {
+    width: 100%;
+  }
+}
