@@ -1393,16 +1393,14 @@
   color: var(--text-muted);
 }
 
-.challengers-scorers {
-  margin-top: 2rem;
-}
+@media (max-width: 640px) {
+  .top-scorers-table {
+    min-width: 0;
+  }
 
-.challengers-scorers .top-scorers-table {
-  min-width: 0;
-}
-
-.challengers-scorers .standings-table th,
-.challengers-scorers .standings-table td {
-  padding-left: 0.35rem;
-  padding-right: 0.35rem;
+  .top-scorers-table th,
+  .top-scorers-table td {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
 }

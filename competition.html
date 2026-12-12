@@ -169,7 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tbody>
         </table>
       </div>
-      <p class="standings-note">Season 2 top 10 · Compiled from match scorer data · 1 match still has a goal unassigned · <a href="players.html">all squads on the Players page</a></p>
+      <p class="standings-note">Season 2 top 10 · Main league + Challengers Cup · Compiled from match scorer data · Some goals unassigned in the source data · <a href="players.html">all squads on the Players page</a></p>
     </section>
 
     <!-- Section 04c: Challengers Cup -->
@@ -183,29 +183,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="matches-grid" id="challengersGrid">
         <!-- Match cards injected by JS -->
       </div>
-      <p class="challengers-note">WLWG FC advanced via a bye in the fourth quarter-final · Golden Boot: Sanjay (Crescents FC) — 5 goals · Some goals were unassigned in the source data.</p>
-
-      <div class="challengers-scorers">
-        <div class="standings-header">
-          <h3 class="standings-title">Top Scorers</h3>
-        </div>
-        <div class="standings-scroll">
-          <table class="standings-table top-scorers-table" id="challengersScorersTable">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Player</th>
-                <th>Team</th>
-                <th>G</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Challengers Cup scorers injected by JS -->
-            </tbody>
-          </table>
-        </div>
-        <p class="standings-note">Challengers Cup top 10 · Compiled from match scorer data · Stats are separate from main league totals</p>
-      </div>
+      <p class="challengers-note">WLWG FC advanced via a bye in the fourth quarter-final · Golden Boot: Sanjay (Crescents FC) — 5 goals · Challengers Cup goals are included in the Season 2 Top Scorers table above.</p>
     </section>
 
     <!-- Section 05: Matchday Event Feed -->
@@ -326,11 +304,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       velocity: "assets/images/logos/main%20logo.webp"
     };
 
+    const allMatches = getBallerMatches(CREST);
+
+    const scorerProfiles = {
+      "Legacy FFA|Darshan": "lffa-darshan",
+      "Veltrix United|Maaziee": "vu-maaziee",
+      "Passion FC|Wani": "pfc-wani",
+      "Bangalore Grafters FC|Adnan": "bgfc-adnan",
+      "GRVTY FC|Abhi": "grvty-abhi",
+      "Bangalore Grafters FC|Faisal": "bgfc-faisal",
+      "Walkalone FC|Shree": "wfc-shree",
+      "United 4th Phase|Shukla": "u4p-shukla",
+      "GRVTY FC|Dingi": "grvty-dingi",
+      "Crescents FC|Sanjay": "cf-sanjay",
+      "Legacy FFA|Vky": "lffa-vky",
+      "United 5's|Athing": "u5s-athing",
+      "NBFC|Avinash": "nbfc-avinash",
+      "Walkalone FC|Kaushik": "wfc-kaushik",
+      "NBFC|Utha": "nbfc-utha"
+    };
+
+    // One scorer table for the whole season: main league + Challengers Cup.
+    function buildTopScorers(matches) {
+      const tally = new Map();
+      matches.forEach(match => {
+        if (!match.scorers || !match.score) return;
+        ["home", "away"].forEach(side => {
+          const team = match[side].name;
+          (match.scorers[side] || []).forEach(entry => {
+            if (/^own goal/i.test(entry) || /^unassigned/i.test(entry)) return;
+            const goals = Number((entry.match(/(\d+)\s*$/) || [])[1] || 1);
+            const name = entry.replace(/\s+\d+\s*$/, "").trim();
+            const key = team + "|" + name;
+            tally.set(key, (tally.get(key) || 0) + goals);
+          });
+        });
+      });
+      return [...tally].map(([key, goals]) => {
+        const [team, name] = key.split("|");
+        return { name, team, goals, profile: scorerProfiles[key] || null };
+      });
+    }
+
     const competitionData = {
       season: "SEASON 02",
       matchday: "PLAYOFFS",
       venue: "Play365 Vidyaranyapura · Bengaluru",
-      matches: getBallerMatches(CREST),
+      matches: allMatches.filter(m => m.competition !== "Challengers Cup"),
       groups: {
         A: [
           { pos: 1, name: "United 4th Phase", crest: CREST.u4, p: 7, w: 7, d: 0, l: 0, gd: "+16", pts: 21 },
@@ -353,41 +373,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           { pos: 8, name: "NBFC", crest: CREST.nbfc, p: 7, w: 1, d: 0, l: 6, gd: "-24", pts: 3 }
         ]
       },
-      // Season 2 leading scorers compiled from match scorer data.
-      scorers: [
-        { name: "Darshan", team: "Legacy FFA", goals: 16, profile: "lffa-darshan" },
-        { name: "Wani", team: "Passion FC", goals: 14, profile: "pfc-wani" },
-        { name: "Maaziee", team: "Veltrix United", goals: 13, profile: "vu-maaziee" },
-        { name: "Adnan", team: "Bangalore Grafters FC", goals: 12, profile: "bgfc-adnan" },
-        { name: "Abhi", team: "GRVTY FC", goals: 9, profile: "grvty-abhi" },
-        { name: "Faisal", team: "Bangalore Grafters FC", goals: 9, profile: "bgfc-faisal" },
-        { name: "Shukla", team: "United 4th Phase", goals: 9, profile: "u4p-shukla" },
-        { name: "Dingi", team: "GRVTY FC", goals: 8, profile: "grvty-dingi" },
-        { name: "Vky", team: "Legacy FFA", goals: 8, profile: "lffa-vky" },
-        { name: "Athing", team: "United 5's", goals: 7, profile: "u5s-athing" }
-      ],
-      // Challengers Cup: 5v5 straight-knockout sub-tournament for teams eliminated from the main league.
+      // Season 2 leading scorers: main league + Challengers Cup, one combined table.
+      scorers: buildTopScorers(allMatches),
       challengersCup: {
-        matches: [
-          { matchday: "Quarter-final", date: "29 Nov 2026", time: "5:00 PM", home: { name: "Walkalone FC", crest: CREST.walkalone }, away: { name: "NEXUS FC", crest: CREST.nexus }, score: { home: 8, away: 3 }, status: "FULL TIME", scorers: { home: ["Shree 2", "Lakshya", "Kaushik", "Sumukha", "Samarth", "Unassigned x2"], away: ["Unassigned x3"] } },
-          { matchday: "Quarter-final", date: "29 Nov 2026", time: "5:00 PM", home: { name: "Falcons FC", crest: CREST.falcons }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 1, away: 6 }, status: "FULL TIME", scorers: { home: ["Alvin jr"], away: ["Sumanth", "Avinash 2", "Utha 2", "Jub"] } },
-          { matchday: "Quarter-final", date: "29 Nov 2026", time: "5:30 PM", home: { name: "Veltrix United", crest: CREST.veltrix }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 3, away: 8 }, status: "FULL TIME", scorers: { home: ["Rajath", "Maaziee 2"], away: ["Pratik", "Sanjay 3", "Karan", "Unassigned x3"] } },
-          { matchday: "Semi-final", date: "06 Dec 2026", time: "5:00 PM", home: { name: "Walkalone FC", crest: CREST.walkalone }, away: { name: "Crescents FC", crest: CREST.crescents }, score: { home: 4, away: 3 }, status: "FULL TIME", scorers: { home: ["Kaushik 2", "Shree", "Unassigned x1"], away: ["Sanjay 2", "Pavan"] } },
-          { matchday: "Semi-final", date: "06 Dec 2026", time: "5:00 PM", home: { name: "WLWG FC", crest: CREST.wlwg }, away: { name: "NBFC", crest: CREST.nbfc }, score: { home: 2, away: 4 }, status: "FULL TIME", scorers: { home: ["Ninad", "Daniel"], away: ["Utha", "Rajeev", "Avinash", "Unassigned x1"] } },
-          { matchday: "Final", date: "13 Dec 2026", time: "TBC", home: { name: "Walkalone FC", crest: CREST.walkalone }, away: { name: "NBFC", crest: CREST.nbfc }, status: "UPCOMING" }
-        ],
-        scorers: [
-          { name: "Sanjay", team: "Crescents FC", goals: 5 },
-          { name: "Utha", team: "NBFC", goals: 3 },
-          { name: "Avinash", team: "NBFC", goals: 3 },
-          { name: "Kaushik", team: "Walkalone FC", goals: 3 },
-          { name: "Shree", team: "Walkalone FC", goals: 3 },
-          { name: "Maaziee", team: "Veltrix United", goals: 2 },
-          { name: "Jub", team: "NBFC", goals: 1 },
-          { name: "Samarth", team: "Walkalone FC", goals: 1 },
-          { name: "Sumukha", team: "Walkalone FC", goals: 1 },
-          { name: "Lakshya", team: "Walkalone FC", goals: 1 }
-        ]
+        matches: allMatches.filter(m => m.competition === "Challengers Cup")
       },
       events: [
 { time: "FT", player: "Chethan", team: "NEXUS FC", label: "2 goals", type: "goal", score: "3-0" },
@@ -711,22 +700,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function renderChallengersCup() {
       const cup = competitionData.challengersCup;
       const grid = document.getElementById("challengersGrid");
-      const tbody = document.querySelector("#challengersScorersTable tbody");
-      if (!cup || !grid || !tbody) return;
+      if (!cup || !grid) return;
 
       grid.innerHTML = "";
       cup.matches.forEach(match => grid.appendChild(buildMatchCard(match)));
-
-      tbody.innerHTML = "";
-      cup.scorers.forEach((scorer, index) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML =
-          '<td class="standings-pos">' + (index + 1) + '</td>' +
-          '<td class="top-scorer-name">' + scorer.name + '</td>' +
-          '<td class="top-scorer-team">' + scorer.team + '</td>' +
-          '<td class="top-scorer-goals">' + scorer.goals + '</td>';
-        tbody.appendChild(tr);
-      });
     }
 
     /* --------------------------------------------------------------

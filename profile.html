@@ -428,7 +428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (scorer !== player) return;
             log.push({
               date: match.date,
-              round: match.matchday,
+              round: match.competition ? match.competition + " · " + match.matchday : match.matchday,
               opponent: match[other].name,
               teamScore: match.score[side],
               oppScore: match.score[other],
