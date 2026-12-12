@@ -5,6 +5,12 @@ _site/
 node_modules/
 *.log
 
+# Source artwork, converted to WebP under assets/images/Blogs/
+assets/images/Blogs/The 24 articles images/
+
+# Local working notes
+/data/
+
 # OS clutter
 .DS_Store
 Thumbs.db
